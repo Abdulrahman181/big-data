@@ -112,5 +112,6 @@ def test_loader_drops_invalid_rows_and_parses_mixed_timezone_dates(tmp_path: Pat
     pd.DataFrame(rows).to_csv(path, index=False)
     frame = loader["load_dataset"](path)
     assert len(frame) == 1
-    assert str(frame["Dates"].dtype).startswith("datetime64[ns, UTC]")
+    assert isinstance(frame["Dates"].dtype, pd.DatetimeTZDtype)
+    assert str(frame["Dates"].dt.tz) == "UTC"
     assert frame["Hour"].tolist() == [23]
